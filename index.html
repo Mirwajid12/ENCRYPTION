@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visit Kashmir Again</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Visit Kashmir</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Paradise on Earth</h1>
+            <p>Discover the breathtaking beauty of Kashmir</p>
+            <a href="#destinations" class="cta-button">Explore Now</a>
+        </div>
+    </section>
+
+    <section id="destinations" class="destinations">
+        <h2>Popular Destinations</h2>
+        <div class="destination-grid">
+            <div class="destination-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3aTxkXVngWheyHCCgCQIZv-HEW4toje4NTA&s" alt="Dal Lake">
+                <h3>Dal Lake</h3>
+                <p>Experience the serenity of Dal Lake with its famous houseboats and floating gardens.</p>
+            </div>
+            <div class="destination-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeqiNnAYlIfx5_GFWF9CCdzCDtdPupzoK-8w&s" alt="Gulmarg">
+                <h3>Gulmarg</h3>
+                <p>Visit Asia's finest ski resort and enjoy the panoramic views of snow-capped peaks.</p>
+            </div>
+            <div class="destination-card">
+                <img src="https://www.ekashmirtourism.com/wp-content/uploads/2023/11/aru-valley-adventure.jpg" alt="Pahalgam">
+                <h3>Pahalgam</h3>
+                <p>Explore the valley of shepherds and stunning mountain landscapes.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <h2>Gallery</h2>
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Images will be loaded dynamically via JavaScript -->
+        </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+        <div class="container">
+            <h2>Book Your Trip</h2>
+            <form id="bookingForm" class="booking-form">
+                <div class="form-group">
+                    <input type="text" id="name" name="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" name="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <select id="package" name="package" required>
+                        <option value="">Select Package</option>
+                        <option value="Dal Lake Tour">Dal Lake Tour</option>
+                        <option value="Gulmarg Adventure">Gulmarg Adventure</option>
+                        <option value="Pahalgam Explorer">Pahalgam Explorer</option>
+                        <option value="Complete Kashmir">Complete Kashmir</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="requirements" name="requirements" placeholder="Special Requirements"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit Booking</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="location" class="map-section">
+        <div class="container">
+            <h2>Find Us</h2>
+            <div id="map"></div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Book Your Trip</h2>
+        <div class="contact-container">
+            <form id="bookingForm">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <input type="tel" placeholder="Your Phone" required>
+                <select name="package" required>
+                    <option value="">Select Package</option>
+                    <option value="dal-lake">Dal Lake Tour</option>
+                    <option value="gulmarg">Gulmarg Ski Trip</option>
+                    <option value="pahalgam">Pahalgam Adventure</option>
+                    <option value="pahalgam">Sonamarge Adventure</option>
+                </select>
+                <input type="date" name="tripDate" required>
+                <textarea placeholder="Special Requirements" required></textarea>
+                <button type="submit" class="cta-button">Book Now</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Visit Kashmir Again</h3>
+                <p>Your gateway to exploring the paradise on Earth</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#destinations">Destinations</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="admin.html">Admin Panel</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <div class="social-links">
+                    <a href="#" class="social-link">Facebook</a>
+                    <a href="#" class="social-link">Instagram</a>
+                    <a href="#" class="social-link">Twitter</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Visit Kashmir Again. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+</body>
+</html>
