@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://maps.googleapis.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://encrypted-tbn0.gstatic.com https://www.ekashmirtourism.com https://images.unsplash.com data:; frame-ancestors 'none'; form-action 'self'; base-uri 'self';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Visit Kashmir Again</title>
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -58,9 +61,9 @@
     <section id="booking" class="booking-section">
         <div class="container">
             <h2>Book Your Trip</h2>
-            <form id="bookingForm" class="booking-form">
+            <form id="bookingForm" class="booking-form" action="#booking" method="POST">
                 <div class="form-group">
-                    <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    <input type="text" id="name" name="name" placeholder="Your Name" required pattern="[A-Za-z\s]{2,50}" title="Letters and spaces only, 2-50 characters">
                 </div>
                 <div class="form-group">
                     <input type="email" id="email" name="email" placeholder="Your Email" required>
@@ -95,10 +98,10 @@
     <section id="contact" class="contact">
         <h2>Book Your Trip</h2>
         <div class="contact-container">
-            <form id="bookingForm">
-                <input type="text" placeholder="Your Name" required>
+            <form id="contactForm" action="#contact" method="POST">
+                <input type="text" placeholder="Your Name" required pattern="[A-Za-z\s]{2,50}" title="Letters and spaces only, 2-50 characters">
                 <input type="email" placeholder="Your Email" required>
-                <input type="tel" placeholder="Your Phone" required>
+                <input type="tel" placeholder="Your Phone" required pattern="[0-9+\-\s]{7,15}" title="Valid phone number, 7-15 digits">
                 <select name="package" required>
                     <option value="">Select Package</option>
                     <option value="dal-lake">Dal Lake Tour</option>
@@ -126,7 +129,7 @@
                     <li><a href="#destinations">Destinations</a></li>
                     <li><a href="#gallery">Gallery</a></li>
                     <li><a href="#contact">Contact</a></li>
-                    <li><a href="admin.html">Admin Panel</a></li>
+                    <!-- Admin panel link removed: must not be publicly accessible -->
                 </ul>
             </div>
             <div class="footer-section">
@@ -144,6 +147,11 @@
     </footer>
 
     <script src="script.js"></script>
-    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+    <!--
+      Google Maps: load the API key from a server-side config or environment
+      variable. NEVER hardcode the key in client-facing source.
+      Example: inject via a build step or server-side template.
+    -->
+    <script id="google-maps-loader"></script>
 </body>
 </html>
