@@ -1,4 +1,28 @@
-/* Reset and base styles */
+/* ===========================
+   CSS Custom Properties
+   Centralizes repeated colors, spacing, shadows, and radii
+   so every rule references a single source of truth.
+   =========================== */
+:root {
+    --color-primary: #3498db;
+    --color-primary-dark: #2980b9;
+    --color-heading: #2c3e50;
+    --color-bg-light: #f9f9f9;
+    --color-white: #ffffff;
+    --color-border: #ddd;
+    --color-shadow: rgba(0, 0, 0, 0.1);
+    --color-shadow-lg: rgba(0, 0, 0, 0.1);
+    --radius-sm: 5px;
+    --radius-md: 10px;
+    --shadow-card: 0 3px 10px var(--color-shadow);
+    --shadow-form: 0 0 20px var(--color-shadow-lg);
+    --max-width: 1200px;
+    --section-padding: 5rem 5%;
+}
+
+/* ===========================
+   Reset & base
+   =========================== */
 * {
     margin: 0;
     padding: 0;
@@ -10,12 +34,119 @@ body {
     line-height: 1.6;
 }
 
-/* Navigation */
+/* ===========================
+   Shared utilities
+   =========================== */
+
+/* Constrains content width and centers it horizontally */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+/* Standard vertical section padding */
+.section {
+    padding: var(--section-padding);
+}
+
+/* Centered section heading */
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--color-heading);
+}
+
+/* Responsive auto-fit grid */
+.auto-grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.auto-grid--cards {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.auto-grid--gallery {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.auto-grid--footer {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* Reusable card */
+.card {
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card h3,
+.card p {
+    padding: 1rem;
+}
+
+/* Shared form input styling */
+.form-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+}
+
+textarea.form-input {
+    height: 120px;
+    resize: vertical;
+}
+
+/* Shared button */
+.btn {
+    display: inline-block;
+    padding: 12px 2rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 1rem;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.3s ease;
+}
+
+.btn--primary {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn--primary:hover {
+    background: var(--color-primary-dark);
+}
+
+.btn--block {
+    width: 100%;
+}
+
+/* ===========================
+   Navigation
+   =========================== */
 header {
     position: fixed;
     width: 100%;
     background: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 5px var(--color-shadow);
     z-index: 1000;
 }
 
@@ -24,14 +155,14 @@ nav {
     justify-content: space-between;
     align-items: center;
     padding: 1rem 5%;
-    max-width: 1200px;
+    max-width: var(--max-width);
     margin: 0 auto;
 }
 
 .logo {
     font-size: 1.5rem;
     font-weight: bold;
-    color: #2c3e50;
+    color: var(--color-heading);
 }
 
 nav ul {
@@ -41,16 +172,18 @@ nav ul {
 
 nav ul li a {
     text-decoration: none;
-    color: #2c3e50;
+    color: var(--color-heading);
     padding: 0.5rem 1rem;
     transition: color 0.3s ease;
 }
 
 nav ul li a:hover {
-    color: #3498db;
+    color: var(--color-primary);
 }
 
-/* Hero Section */
+/* ===========================
+   Hero Section
+   =========================== */
 .hero {
     position: relative;
     height: 100vh;
@@ -58,7 +191,7 @@ nav ul li a:hover {
     align-items: center;
     justify-content: center;
     text-align: center;
-    color: white;
+    color: var(--color-white);
     overflow: hidden;
     background-image: url('https://images.unsplash.com/photo-1566837497312-7be4a47b156f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
     background-size: cover;
@@ -86,97 +219,28 @@ nav ul li a:hover {
     margin-bottom: 1.5rem;
     text-transform: uppercase;
     letter-spacing: 3px;
-    color: #ffffff;
+    color: var(--color-white);
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .hero p {
-    color: #ffffff;
+    color: var(--color-white);
     font-size: 1.5rem;
     margin-bottom: 2rem;
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
 }
 
-.cta-button {
-    display: inline-block;
-    padding: 1rem 2rem;
-    background: #3498db;
-    color: white;
-    text-decoration: none;
-    border-radius: 5px;
-    margin-top: 1rem;
-    transition: background 0.3s ease;
-}
-
-.cta-button:hover {
-    background: #2980b9;
-}
-
-/* Destinations Section */
-.destinations {
-    padding: 5rem 5%;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.destinations h2 {
-    text-align: center;
-    margin-bottom: 3rem;
-    color: #2c3e50;
-}
-
-.destination-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-}
-
-.destination-card {
-    background: white;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease;
-}
-
-.destination-card:hover {
-    transform: translateY(-5px);
-}
-
-.destination-card img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-}
-
-.destination-card h3, .destination-card p {
-    padding: 1rem;
-}
-
-/* Gallery Section */
+/* ===========================
+   Gallery Section
+   =========================== */
 .gallery {
-    background: #f9f9f9;
-    padding: 5rem 5%;
-}
-
-.gallery h2 {
-    text-align: center;
-    margin-bottom: 3rem;
-    color: #2c3e50;
-}
-
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1rem;
-    max-width: 1200px;
-    margin: 0 auto;
+    background: var(--color-bg-light);
 }
 
 .gallery-item {
     position: relative;
     overflow: hidden;
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     height: 250px;
 }
 
@@ -191,114 +255,43 @@ nav ul li a:hover {
     transform: scale(1.1);
 }
 
-/* Contact Section */
-.contact {
-    padding: 5rem 5%;
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.contact h2 {
-    text-align: center;
-    margin-bottom: 3rem;
-    color: #2c3e50;
-}
-
-.contact form {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.contact input,
-.contact textarea {
-    padding: 1rem;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    font-size: 1rem;
-}
-
-.contact textarea {
-    height: 150px;
-    resize: vertical;
-}
-
-/* Booking Section */
+/* ===========================
+   Booking Section (single form — was duplicated)
+   =========================== */
 .booking-section {
-    padding: 80px 0;
-    background: #f9f9f9;
+    background: var(--color-bg-light);
 }
 
 .booking-form {
     max-width: 600px;
     margin: 0 auto;
     padding: 30px;
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-form);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 }
 
-.form-group {
-    margin-bottom: 20px;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    font-size: 16px;
-}
-
-.form-group textarea {
-    height: 100px;
-    resize: vertical;
-}
-
-.submit-btn {
-    background: #007bff;
-    color: white;
-    padding: 12px 30px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
-    width: 100%;
-    transition: background 0.3s ease;
-}
-
-.submit-btn:hover {
-    background: #0056b3;
-}
-
-/* Map Section */
-.map-section {
-    padding: 80px 0;
-}
-
+/* ===========================
+   Map Section
+   =========================== */
 #map {
     height: 400px;
     width: 100%;
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     overflow: hidden;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-form);
 }
 
-/* Footer */
+/* ===========================
+   Footer
+   =========================== */
 footer {
-    background: #2c3e50;
-    color: white;
+    background: var(--color-heading);
+    color: var(--color-white);
     padding: 3rem 5% 1rem;
-}
-
-.footer-content {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
 }
 
 .footer-section h3 {
@@ -314,7 +307,7 @@ footer {
 }
 
 .footer-section a {
-    color: white;
+    color: var(--color-white);
     text-decoration: none;
 }
 
@@ -327,21 +320,23 @@ footer {
     text-align: center;
     margin-top: 2rem;
     padding-top: 1rem;
-    border-top: 1px solid rgba(255,255,255,0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Responsive Design */
+/* ===========================
+   Responsive
+   =========================== */
 @media (max-width: 768px) {
     nav {
         flex-direction: column;
         gap: 1rem;
     }
-    
+
     .hero h1 {
         font-size: 2rem;
     }
-    
-    .destination-grid {
+
+    .auto-grid--cards {
         grid-template-columns: 1fr;
     }
 }
