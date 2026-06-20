@@ -95,7 +95,7 @@
     <section id="contact" class="contact">
         <h2>Book Your Trip</h2>
         <div class="contact-container">
-            <form id="bookingForm">
+            <form id="contactForm">
                 <input type="text" placeholder="Your Name" required>
                 <input type="email" placeholder="Your Email" required>
                 <input type="tel" placeholder="Your Phone" required>
@@ -144,6 +144,6 @@
     </footer>
 
     <script src="script.js"></script>
-    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer onerror="handleMapLoadError()"></script>
 </body>
 </html>
