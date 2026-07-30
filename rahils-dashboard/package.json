@@ -1,0 +1,17 @@
+{
+  "name": "study-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "StudyFlow — a modern full-stack study dashboard for students (React + Express + MongoDB)",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n server,client -c cyan,magenta \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "lint": "npm run lint --prefix server && npm run lint --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "8.2.2"
+  }
+}
