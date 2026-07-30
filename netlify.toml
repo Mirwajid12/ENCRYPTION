@@ -1,0 +1,5 @@
+# The site is a static page served from the repo root. The rahils-dashboard/
+# subproject is a separate full-stack app that Netlify should not try to build.
+[build]
+  publish = "."
+  command = ""
